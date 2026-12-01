@@ -80,28 +80,31 @@ kbd{border:1px solid var(--ink);border-radius:.3rem;padding:0 .3rem;font:600 .85
  #a11y-rail button:hover::after{display:none}
  #a11y-settings,#a11y-reader{left:.5rem;right:.5rem;width:auto;top:auto;bottom:4.6rem;max-height:70vh}
 }
-/* Ajuste do botão VLibras para não sobrepor a barra de acessibilidade */
-div[vw] {
-  position: fixed !important;
-  left: 20px !important;
-  right: auto !important;
-  bottom: 20px !important;
-  z-index: 50 !important;
-}
+/* ==========================================
+   POSICIONAMENTO CORRETO DO BOTÃO VLIBRAS
+   ========================================== */
 
-/* Posicionamento no desktop */
+/* Dcomputador */
 @media (min-width: 52.01rem) {
-  div[vw] {
+  [vw-access-button] {
+    position: fixed !important;
+    top: auto !important;
+    right: auto !important;
     left: 20px !important;
     bottom: 20px !important;
+    z-index: 58 !important;
   }
 }
 
-/* Posicionamento no celular */
+/*celular*/
 @media (max-width: 52rem) {
-  div[vw] {
+  [vw-access-button] {
+    position: fixed !important;
+    top: auto !important;
+    right: auto !important;
     left: 10px !important;
     bottom: 90px !important;
+    z-index: 58 !important;
   }
 }
 @media(prefers-reduced-motion:reduce){.a-panel{transition:none}}

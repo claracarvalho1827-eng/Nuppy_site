@@ -2350,11 +2350,15 @@ A Nuppy também disponibiliza o endereço de e-mail contato@nuppy.app para comun
 
     // Inicia o VLibras (try/catch: se o plugin não carregar, o site segue normal)
     addEventListener("load", () => {
-      try {
-        new window.VLibras.Widget("https://vlibras.gov.br/app");
-      } catch (e) {}
-    });
-
+  try {
+    new window.VLibras.Widget(
+      "https://vlibras.gov.br/app",
+      undefined,
+      "random",
+      "L"
+    );
+  } catch (e) {}
+});
 
     // Retorna true se o usuário prefere menos movimento (configuração do sistema)
     // ou ativou o botão "movimento reduzido" na barra de acessibilidade

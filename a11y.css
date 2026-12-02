@@ -41,7 +41,7 @@ body.hcl .blob{background:#fff;border:2px solid #000}
 body.a-ruler-on .a-ruler{display:block}
 
 /* barra lateral (inspirada na referência) */
-#a11y-rail{position:fixed;right:.5rem;top:50%;transform:translateY(-50%);z-index:60;display:flex;flex-direction:column;gap:.4rem;background:var(--surface);padding:.4rem;border-radius:1rem;border:2px solid var(--ink)}
+#a11y-rail{position:fixed;right:.5rem;top:auto;bottom:6rem;transform:none;z-index:60;display:flex;flex-direction:column;gap:.4rem;background:var(--surface);padding:.4rem;border-radius:1rem;border:2px solid var(--ink)}
 #a11y-rail button{width:48px;height:48px;border-radius:.8rem;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;display:grid;place-items:center;position:relative;padding:0}
 #a11y-rail button:hover,#a11y-rail button[aria-expanded=true]{background:var(--ink);color:var(--bg)}
 body.hc #a11y-rail button:hover,body.hc #a11y-rail button[aria-expanded=true]{background:#ffe600;color:#000}
@@ -110,3 +110,14 @@ kbd{border:1px solid var(--ink);border-radius:.3rem;padding:0 .3rem;font:600 .85
 @media(prefers-reduced-motion:reduce){.a-panel{transition:none}}
 
 body.noimg img{display:none!important}
+
+/* Reforço: o VLibras injeta CSS próprio; estes seletores têm mais peso para o botão
+   azul nunca ficar em cima da barra de acessibilidade (lado direito). */
+html body div[vw].enabled div[vw-access-button].active,
+html body [vw] [vw-access-button]{
+  position:fixed!important;top:auto!important;right:auto!important;
+  left:20px!important;bottom:20px!important;margin:0!important;transform:none!important;z-index:58!important}
+@media(max-width:52rem){
+  html body div[vw].enabled div[vw-access-button].active,
+  html body [vw] [vw-access-button]{left:10px!important;bottom:5rem!important}
+}
